@@ -1,54 +1,57 @@
 # dotfiles
-Config files
 
-## Requirements
+O GNU Stow aplica as configurações de cada aplicativo ao diretório pessoal por
+links simbólicos. O mise instala as versões globais de runtimes e CLIs definidas
+em `mise/.config/mise/config.toml`. O bootstrap instala uma cópia do Stow pelo
+gerenciador de pacotes do sistema para criar os links iniciais. O mise instala
+a versão 2.4.1 a partir do código-fonte oficial.
 
-### Neovim (LazyVim)
+## Bootstrap
 
-- Neovim >= 0.8.0 (needs to be built with LuaJIT) [install instructions](https://github.com/neovim/neovim/blob/master/INSTALL.md)
-- Git >= [2.19.0+](https://git-scm.com/download/linux) (for partial clones support)
-- The [Nerd Fonts](https://www.nerdfonts.com/) (_optional_)
-- a C compiler for [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter#requirements)
-- **[ripgrep (rg)](https://github.com/BurntSushi/ripgrep)**: line-oriented search tool that recursively searches the current directory for a regex pattern. _By default, ripgrep will respect gitignore rules and automatically skip hidden files/directories and binary files._
-- Extras
-    - Git simple terminal UI for git commands via [LazyGit](https://github.com/jesseduffield/lazygit)
-#### Install packages dependecies
+Execute a partir da raiz do repositório. O bootstrap instala mise, GNU Stow,
+Git e ferramentas básicas de build.
 
-Mac OS/X
+| Sistema | Instalação | Comando |
+| --- | --- | --- |
+| Omarchy / Arch Linux | pacman | `./installer/bootstrap-mise.sh` |
+| Ubuntu | apt e instalador oficial do mise | `./installer/bootstrap-mise.sh` |
+| Fedora | dnf e instalador oficial do mise | `./installer/bootstrap-mise.sh` |
+| macOS | Homebrew já configurado no PATH | `./installer/bootstrap-mise.sh` |
+| Windows | PowerShell com Ubuntu no WSL | `.\installer\bootstrap-mise.ps1` |
 
-```sh
-brew install neovim ripgrep fd lazygit
-```
+No Windows, prepare o Ubuntu com `wsl --install -d Ubuntu` e abra a
+distribuição para configurar o usuário Linux. Use um checkout com finais de
+linha LF, de preferência no sistema de arquivos do WSL. Aplique os links e
+execute o mise no shell Linux.
 
-Ubuntu (jammy+)
+## Aplicar configurações e instalar ferramentas
 
-```sh
-sudo apt install -y ripgrep fd-find
-
-# Install lazygit
-LAZYGIT_VERSION=$(curl -s "https://api.github.com/repos/jesseduffield/lazygit/releases/latest" | grep -Po '"tag_name": "v\K[^"]*')
-curl -Lo lazygit.tar.gz "https://github.com/jesseduffield/lazygit/releases/latest/download/lazygit_${LAZYGIT_VERSION}_Linux_x86_64.tar.gz"
-tar xf lazygit.tar.gz lazygit
-sudo install lazygit /usr/local/bin
-echo "Verify the correct installation of lazygit:"
-echo "  lazygit --version"
-```
-
-Fedora
+No Bash ou Zsh, habilite o diretório usado pelo instalador do mise em
+Ubuntu e Fedora:
 
 ```sh
-# Install neovim 0.9+ via Flatpak
-flatpak install flathub io.neovim.nvim
-
-
-# Enable repo to LazyGit
-sudo dnf copr enable atim/lazygit -y
-
-# Install Packages
-sudo dnf install -y ripgrep fd-find lazygit
+export PATH="$HOME/.local/bin:$PATH"
 ```
 
-### Tmux
+Na raiz do repositório, `make link` aplica todos os pacotes do Makefile.
+Para aplicar um pacote individualmente, execute o comando correspondente:
 
-### ZSH
+```sh
+stow --restow mise
+stow --restow git
+stow --restow mcphub
+stow --restow nvim
+stow --restow tmux
+stow --restow vscode
+stow --restow zsh
+```
 
+Depois de aplicar o pacote `mise`, instale as ferramentas declaradas:
+
+```sh
+mise install
+```
+
+O pacote `zsh` ativa o mise quando o Zsh carrega sua configuração. No Bash,
+rode `eval "$(mise activate bash)"` ou inclua o comando na configuração do
+shell.
