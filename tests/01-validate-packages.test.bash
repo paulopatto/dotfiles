@@ -51,9 +51,8 @@ load test_helper
     [ "$status" -eq 0 ]
 }
 
-@test "it asdf be present" {
-    run command -v asdf
-    [ "$status" -eq 0 ]
+@test "mise is installed" {
+    command -v mise >/dev/null || [ -x "$HOME/.local/bin/mise" ]
 }
 
 # @test "it fd be present" {
