@@ -1,5 +1,5 @@
 # List of packages to manage with GNU Stow
-STOW_PACKAGES := asdf git mcphub nvim tmux vscode zsh
+STOW_PACKAGES := mise git mcphub nvim tmux vscode zsh
 
 # The stow command defaults to the parent of the current directory,
 # but we explicitly set it to HOME for clarity.
@@ -10,11 +10,11 @@ SHELL := /bin/bash
 XDG_CONFIG_HOME := $(shell echo ~)/.config
 DOTFILES_HOME := $(shell pwd)
 
-.PHONY: all base_packages git_config zsh_config asdf_config tmux_config nvim
 
-.PHONY: all link unlink test
+.PHONY: all bootstrap link unlink test
 
-all: bootstrap link
+all: bootstrap
+	@$(MAKE) link
 
 link:
 	@echo "Linking dotfiles to $(STOW_TARGET)..."
@@ -27,13 +27,13 @@ unlink:
 
 bootstrap:
 	@echo "Verificando a necessidade de bootstrap..."
-	@if [ ! -f .bootstrap ]; then \
+	@if [ ! -f .bootstrap ] || ! command -v stow >/dev/null || \
+		{ ! command -v mise >/dev/null && [ ! -x "$(HOME)/.local/bin/mise" ]; }; then \
 		echo "Executando bootstrap de dependências do sistema..."; \
-		./installer/bootstrap.sh; \
-		echo "Bootstrap concluído."; \
-		touch .bootstrap; \
+		./installer/bootstrap.sh && touch .bootstrap && \
+			echo "Bootstrap concluído."; \
 	else \
-		echo "Bootstrap já realizado, arquivo .bootstrap encontrado."; \
+		echo "Bootstrap já realizado."; \
 	fi
 # nvim:
 # 	@echo "--> Configuring neovim"

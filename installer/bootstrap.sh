@@ -7,7 +7,6 @@ source ./installer/lazy_packages.bash
 source ./installer/zplug_formula.bash
 source ./installer/tmux_formula.bash
 source ./installer/1password_formula.bash
-source ./installer/asdf_formula.bash
 
 export XDG_CONFIG_HOME=$HOME/.config
 
@@ -20,15 +19,19 @@ create_initial_dirs() {
 
 # Função principal que orquestra o bootstrap.
 main() {
+  ./installer/bootstrap-mise.sh || return
+  if [[ "$(uname -s)" == "Linux" ]] && command -v pacman >/dev/null; then
+    return
+  fi
   echo "Bootstrapping system dependencies..."
   echo "🔍  Verificando e instalando pacotes base..."
   if [[ "$(uname -s)" == "Darwin" ]]; then
     export PLATFORM_OS="MacOS"
     export PLATFORM_ARCH="Darwin"
-    ln -sf $HOME/.config/git/gitconfig-osx $HOME/.gitconfig-ssh
+    ln -sf "$HOME/.config/git/gitconfig-osx" "$HOME/.gitconfig-ssh"
   elif [[ "$(uname -s)" == "Linux" ]]; then
     export PLATFORM_ARCH="Linux"
-    ln -sf $HOME/.config/git/gitconfig-linux $HOME/.gitconfig-ssh
+    ln -sf "$HOME/.config/git/gitconfig-linux" "$HOME/.gitconfig-ssh"
     if command -v dnf >/dev/null; then
       export PLATFORM_OS="Fedora"
     elif command -v apt >/dev/null; then
@@ -50,7 +53,6 @@ main() {
   ensure_zplug_installed
   ensure_tmux_tpm_installed
   install_1password
-  install_asdf
   echo "🎉 Bootstrap concluído com sucesso!"
 }
 
@@ -75,7 +77,7 @@ function change_shell_to_zsh() {
     echo "✔️  Zsh já instalado."
     if [[ "$SHELL" != *zsh* ]]; then
       echo "🔄 Alterando shell padrão para zsh..."
-      chsh -s "$(which zsh)"
+      chsh -s "$(command -v zsh)"
       echo "✔️  Shell padrão alterado para zsh. Por favor, reinicie o terminal."
     else
       echo "✔️  Shell padrão já é zsh."
