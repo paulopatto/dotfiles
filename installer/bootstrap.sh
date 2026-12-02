@@ -6,7 +6,6 @@ source ./installer/brew_packages.bash
 source ./installer/lazy_packages.bash
 source ./installer/zplug_formula.bash
 source ./installer/tmux_formula.bash
-source ./installer/1password_formula.bash
 
 export XDG_CONFIG_HOME=$HOME/.config
 
@@ -52,7 +51,7 @@ main() {
   change_shell_to_zsh
   ensure_zplug_installed
   ensure_tmux_tpm_installed
-  install_1password
+  ./installer/1password/install.sh || return
   echo "🎉 Bootstrap concluído com sucesso!"
 }
 

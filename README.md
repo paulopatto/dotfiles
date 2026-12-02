@@ -59,3 +59,8 @@ shell.
 
 Veja o [guia do OpenCode](docs/ai/opencode.md) para conectar os provedores e
 alternar os presets do OMO-Slim.
+
+## Segredos
+
+- [1Password CLI e agente SSH](docs/secrets/1password.md)
+- [Roadmap de segredos com Vaultwarden e rbw](docs/secrets/vaultwarden.md)

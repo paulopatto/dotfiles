@@ -1,0 +1,6 @@
+# Itens da categoria SSH Key neste vault ficam disponíveis ao agente.
+[[ssh-keys]]
+vault = "SSH"
+
+# Para oferecer apenas um item do vault, adicione à regra acima:
+# item = "Chave de trabalho"
