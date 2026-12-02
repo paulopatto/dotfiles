@@ -1,0 +1,33 @@
+[tools]
+node = "lts"
+python = "3.13"
+java = "21"
+ruby = "3.4"
+rust = "stable"
+uv = "latest"
+
+gh = "latest"
+glab = "latest"
+lazygit = "latest"
+ripgrep = "latest"
+fd = "latest"
+neovim = "latest"
+
+# Keep a system copy for bootstrap and pin the mise-managed copy.
+[tools.stow]
+version = "2.4.1"
+url = "https://ftp.gnu.org/gnu/stow/stow-2.4.1.tar.gz"
+checksum = "sha256:2a671e75fc207303bfe86a9a7223169c7669df0a8108ebdf1a7fe8cd2b88780b"
+strip_components = 0
+bin_path = "bin"
+postinstall = '''
+set -e
+cd "$MISE_TOOL_INSTALL_PATH"
+mkdir -p build
+cd build
+"../stow-$MISE_TOOL_VERSION/configure" --prefix="$MISE_TOOL_INSTALL_PATH"
+make install-binSCRIPTS install-pmDATA install-pmstowDATA
+'''
+
+[tool_alias.stow]
+backend = "http:stow"

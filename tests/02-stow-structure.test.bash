@@ -29,15 +29,6 @@ load test_helper
   assert_dir_exists "$HOME/.config/mcphub"
 }
 
-@test "it asdf folder in XDG_CONFIG_HOME exists in the new structure" {
-  assert_dir_exists "$HOME/.config/asdf"
-  assert_dir_exists "$HOME/.local/share/asdf"
-}
-
-@test "it asdf executable on /usr/local/bin exists" {
-  echo "DEBUG: Checking if asdf exists in /usr/local/bin PATH=$PATH"
-  ls -lah /usr/local/bin | grep asdf
-  assert_file_exists "/usr/local/bin/asdf"
-  run command -v asdf
-  [ "$status" -eq 0 ]
+@test "the global mise config is linked under XDG_CONFIG_HOME" {
+  assert_file_exists "$HOME/.config/mise/config.toml"
 }

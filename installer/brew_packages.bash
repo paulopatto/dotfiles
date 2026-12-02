@@ -18,7 +18,6 @@ install_macos_packages() {
   brew "zsh"
   brew "tmux"
   brew "neovim"
-  brew "asdf"
   cask "1password"
   brew "ripgrep"
   brew "fd"

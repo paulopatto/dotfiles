@@ -13,7 +13,6 @@ if [ -f $ZPLUG_HOME/init.zsh ]; then
     zplug "robbyrussell/oh-my-zsh", from:oh-my-zsh, use:"lib/*.zsh"
 
     # General ZSH Plugins
-    zplug "plugins/asdf", from:oh-my-zsh
     zplug "plugins/command-not-found", from:oh-my-zsh
     zplug "plugins/compleat", from:oh-my-zsh
     zplug "lib/functions", from:oh-my-zsh
@@ -24,7 +23,6 @@ if [ -f $ZPLUG_HOME/init.zsh ]; then
     zplug "zsh-users/zsh-history-substring-search", from:github, defer:2
     zplug "catppuccin/zsh-syntax-highlighting", defer:2
     zplug "djui/alias-tips", from:github
-    zplug "plugins/asdf", from:oh-my-zsh
     zplug "plugins/command-not-found", from:oh-my-zsh
     zplug "plugins/compleat", from:oh-my-zsh
     zplug "plugins/sudo", from:oh-my-zsh
@@ -63,7 +61,7 @@ if [ -f $ZPLUG_HOME/init.zsh ]; then
     # Example format: plugins=(rails git textmate ruby lighthouse)
     # Add wisely, as too many plugins slow down shell startup.
     # plugins=(git ruby rails pip zsh-syntax-highlighting terraform)
-    plugins=(git asdf compleat zsh-syntax-highlighting)
+    plugins=(git compleat zsh-syntax-highlighting)
 
     zplug load
     # Em caso de erro de plugins não encontrados pode chamar um zplug install
