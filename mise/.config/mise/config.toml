@@ -12,6 +12,7 @@ lazygit = "latest"
 ripgrep = "latest"
 fd = "latest"
 neovim = "latest"
+opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
 
 # Keep a system copy for bootstrap and pin the mise-managed copy.
 [tools.stow]

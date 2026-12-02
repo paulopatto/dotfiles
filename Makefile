@@ -1,5 +1,5 @@
 # List of packages to manage with GNU Stow
-STOW_PACKAGES := mise git mcphub nvim tmux vscode zsh
+STOW_PACKAGES := mise git mcphub nvim opencode tmux vscode zsh
 
 # The stow command defaults to the parent of the current directory,
 # but we explicitly set it to HOME for clarity.
