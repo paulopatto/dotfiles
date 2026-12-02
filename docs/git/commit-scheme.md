@@ -57,6 +57,8 @@ git config --local --get core.hooksPath
 
 The installer sets the repository's local hook path to `.githooks`. Running
 it again leaves the same value. This replaces any existing local hook path.
+The installer requires `.githooks/commit-msg` to exist and be executable, and
+it stops with an error if the check fails.
 
 On each commit, the hook checks the title format, length, printable ASCII,
 final punctuation, and first word. Its verb list provides a basic check for
