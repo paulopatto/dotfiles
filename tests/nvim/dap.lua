@@ -83,4 +83,12 @@ assert(frame and frame.line == fixture.line, "DAP session did not stop at the br
 dap.continue()
 assert(vim.wait(30000, function() return terminated end, 100),
   "DAP session did not terminate for " .. lang .. "\n" .. table.concat(output))
+if lang == "java" then
+  local jdtls = assert(vim.lsp.get_clients({ name = "jdtls" })[1])
+  jdtls:stop()
+  assert(vim.wait(15000, function()
+    return vim.lsp.get_client_by_id(jdtls.id) == nil
+  end, 100), "JDTLS did not shut down")
+end
+
 print("DAP_SMOKE_OK=" .. lang .. " breakpoint=hit terminated=yes")
