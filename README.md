@@ -1,40 +1,51 @@
 # dotfiles
 
-O GNU Stow aplica as configurações de cada aplicativo ao diretório pessoal por
-links simbólicos. O mise instala as versões globais de runtimes e CLIs definidas
-em `mise/.config/mise/config.toml`. O bootstrap instala uma cópia do Stow pelo
-gerenciador de pacotes do sistema para criar os links iniciais. O mise instala
-a versão 2.4.1 a partir do código-fonte oficial.
+O mise gerencia runtimes e CLIs declarados em
+[config.toml](mise/.config/mise/config.toml). O GNU Stow aplica configurações
+por pacote via links simbólicos no diretório pessoal. O bootstrap instala o
+Stow do sistema para criar os primeiros links. O mise instala também o
+Stow 2.4.1 a partir do código-fonte oficial.
 
 ## Bootstrap
 
-Execute a partir da raiz do repositório. O bootstrap instala mise, GNU Stow,
-Git e ferramentas básicas de build.
+Com Git disponível, clone o repositório e entre no checkout.
 
-| Sistema | Instalação | Comando |
-| --- | --- | --- |
-| Omarchy / Arch Linux | pacman | `./installer/bootstrap-mise.sh` |
-| Ubuntu | apt e instalador oficial do mise | `./installer/bootstrap-mise.sh` |
-| Fedora | dnf e instalador oficial do mise | `./installer/bootstrap-mise.sh` |
-| macOS | Homebrew já configurado no PATH | `./installer/bootstrap-mise.sh` |
-| Windows | PowerShell com Ubuntu no WSL | `.\installer\bootstrap-mise.ps1` |
+```sh
+git clone https://github.com/paulopatto/dotfiles.git
+cd dotfiles
+```
 
-No Windows, prepare o Ubuntu com `wsl --install -d Ubuntu` e abra a
-distribuição para configurar o usuário Linux. Use um checkout com finais de
-linha LF, de preferência no sistema de arquivos do WSL. Aplique os links e
-execute o mise no shell Linux.
+| Sistema | Pré-requisito | Comando na raiz | Playbook |
+| --- | --- | --- | --- |
+| Omarchy / Arch Linux | pacman | `./installer/bootstrap-mise.sh` | [Omarchy](docs/agents/omarchy.md) |
+| Ubuntu | APT | `./installer/bootstrap-mise.sh` | [Ubuntu](docs/agents/ubuntu.md) |
+| Fedora | DNF | `./installer/bootstrap-mise.sh` | [Fedora](docs/agents/fedora.md) |
+| macOS | Homebrew no PATH | `./installer/bootstrap-mise.sh` | [macOS](docs/agents/macos.md) |
+| Windows | Ubuntu no WSL 2 | `.\installer\bootstrap-mise.ps1` | [Windows](docs/agents/windows.md) |
 
-## Aplicar configurações e instalar ferramentas
+No Windows, prepare o Ubuntu com `wsl --install -d Ubuntu` no PowerShell e
+abra a distribuição para configurar o usuário Linux. Para um checkout no
+sistema de arquivos do WSL, rode `./installer/bootstrap-mise.sh` no Ubuntu.
+Para um checkout do Windows com finais de linha LF, o script PowerShell
+executa o bootstrap dentro do WSL.
 
-No Bash ou Zsh, habilite o diretório usado pelo instalador do mise em
-Ubuntu e Fedora:
+## Aplicar pacotes manualmente
+
+Em um shell Bash ou Zsh, inclua `~/.local/bin` no PATH para detectar o mise
+instalado pelo bootstrap em Ubuntu e Fedora.
 
 ```sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-Na raiz do repositório, `make link` aplica todos os pacotes do Makefile.
-Para aplicar um pacote individualmente, execute o comando correspondente:
+Na raiz do checkout, faça uma simulação dos pacotes desejados antes de criar
+os links. Resolva conflitos preservando os arquivos existentes.
+
+```sh
+stow --simulate --verbose --restow mise opencode nvim
+```
+
+Execute a linha correspondente a cada pacote que quiser aplicar.
 
 ```sh
 stow --restow mise
@@ -47,15 +58,33 @@ stow --restow vscode
 stow --restow zsh
 ```
 
-Depois de aplicar o pacote `mise`, instale as ferramentas declaradas:
+`make link` aplica todos os pacotes listados acima. Depois de aplicar o
+pacote `mise`, instale as ferramentas e confira as versões.
 
 ```sh
 mise install
+mise exec -- opencode --version
+mise exec -- nvim --version
 ```
 
-O pacote `zsh` ativa o mise quando o Zsh carrega sua configuração. No Bash,
-rode `eval "$(mise activate bash)"` ou inclua o comando na configuração do
-shell.
+O pacote `zsh` ativa o mise ao carregar a configuração. No Bash, use
+`eval "$(mise activate bash)"` na sessão ou no arquivo de inicialização.
 
-Veja o [guia do OpenCode](docs/ai/opencode.md) para conectar os provedores e
-alternar os presets do OMO-Slim.
+## Opcionais
+
+- **Docker** para containers. Use o roteiro do sistema para configurar
+  Docker Engine rootless no Linux ou Docker Desktop no macOS e Windows.
+  O instalador do repositório está no [PR de Docker](https://github.com/paulopatto/dotfiles/pull/115).
+- **1Password** para segredos e autenticação SSH. Use a CLI e, para o agente
+  SSH, habilite a integração no aplicativo desktop. O instalador e o pacote
+  Stow estão no [PR de 1Password](https://github.com/paulopatto/dotfiles/pull/114).
+- **Codex, Cursor e ChatGPT** podem ser instalados conforme a necessidade.
+  O roteiro de instalação sob demanda está no [PR de apps de IA](https://github.com/paulopatto/dotfiles/pull/116).
+
+## Documentação
+
+- [Instruções para agentes](AGENTS.md)
+- [OpenCode e OMO-Slim](docs/ai/opencode.md)
+- [Neovim com LazyVim, Avante e DAP](docs/nvim/index.md)
+- [Documentação no repositório](docs/Home.md)
+- [GitHub Pages](https://paulopatto.github.io/dotfiles/) após a publicação do site
