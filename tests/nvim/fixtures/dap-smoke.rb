@@ -1,1 +1,2 @@
-puts "DAP_RUBY_OK"
+message = "DAP_RUBY_OK"
+puts message

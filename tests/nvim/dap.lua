@@ -3,7 +3,7 @@ local fixtures = {
   python = { file = "dap-smoke.py", line = 2, name = "file" },
   javascript = { file = "dap-smoke.js", line = 1, name = "Launch file" },
   typescript = { file = "dap-smoke.ts", line = 2, name = "Launch file" },
-  ruby = { file = "dap-smoke.rb", line = 1, name = "debug current file" },
+  ruby = { file = "dap-smoke.rb", line = 2, name = "debug current file" },
   java = { file = "java/src/main/java/Main.java", line = 3 },
 }
 local fixture = assert(fixtures[lang], "Unsupported DAP language: " .. lang)
@@ -34,11 +34,18 @@ for _, candidate in ipairs(dap.configurations[lang] or {}) do
   end
 end
 assert(config, "Missing DAP configuration for " .. lang)
-if lang ~= "ruby" then
+if lang == "ruby" then
+  -- Continue from rdbg's initial pause after the adapter has installed the breakpoint.
+  config.nonstop = true
+  local socket = assert(vim.uv.new_tcp())
+  assert(socket:bind("127.0.0.1", 0))
+  config.port = assert(socket:getsockname()).port
+  socket:close()
+else
   config.console = "internalConsole"
-  if lang == "python" then
-    config.justMyCode = false
-  end
+end
+if lang == "python" then
+  config.justMyCode = false
 end
 if lang == "typescript" then
   local tsx = config.runtimeExecutable or ""
@@ -47,14 +54,10 @@ end
 
 local stopped, terminated = false, false
 local output = {}
-dap.listeners.after.event_stopped.dap_smoke = function(session, event)
-  if event.reason ~= "breakpoint" then
-    return
+dap.listeners.after.event_stopped.dap_smoke = function(_, event)
+  if event.reason == "breakpoint" then
+    stopped = true
   end
-  stopped = true
-  vim.schedule(function()
-    session:request("continue", { threadId = event.threadId })
-  end)
 end
 dap.listeners.after.event_terminated.dap_smoke = function()
   terminated = true
@@ -70,7 +73,14 @@ vim.api.nvim_win_set_cursor(0, { fixture.line, 0 })
 dap.set_breakpoint()
 dap.run(config)
 
-assert(vim.wait(60000, function() return terminated end, 100),
+local frame
+vim.wait(60000, function()
+  local session = dap.session()
+  frame = stopped and session and session.current_frame
+  return frame or terminated
+end, 100)
+assert(frame and frame.line == fixture.line, "DAP session did not stop at the breakpoint for " .. lang)
+dap.continue()
+assert(vim.wait(30000, function() return terminated end, 100),
   "DAP session did not terminate for " .. lang .. "\n" .. table.concat(output))
-assert(stopped, "DAP session did not stop at the breakpoint for " .. lang)
 print("DAP_SMOKE_OK=" .. lang .. " breakpoint=hit terminated=yes")
