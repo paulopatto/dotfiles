@@ -28,7 +28,7 @@ teardown() {
     HOME="$FAKE_HOME" make link
 
     # Check if a key symlink was created
-    assert_file_exists "$FAKE_HOME/.config/zsh/zshrc"
+    assert_file_exists "$FAKE_HOME/.config/zsh/.zshrc"
 }
 
 @test "it 'make unlink' removes symlinks" {

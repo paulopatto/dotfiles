@@ -6,7 +6,7 @@ load test_helper
 }
 
 @test "it zshrc main config file exists in the new structure" {
-  assert_file_exists "$HOME/.config/zsh/zshrc"
+  assert_file_exists "$HOME/.config/zsh/.zshrc"
 }
 
 @test "it nvim main config file exists in the new structure" {
