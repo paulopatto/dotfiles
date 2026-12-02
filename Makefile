@@ -1,5 +1,5 @@
 # List of packages to manage with GNU Stow
-STOW_PACKAGES := mise git mcphub nvim opencode tmux vscode zsh
+STOW_PACKAGES := mise git mcphub nvim onepassword opencode tmux vscode zsh
 
 # The stow command defaults to the parent of the current directory,
 # but we explicitly set it to HOME for clarity.
@@ -18,6 +18,7 @@ all: bootstrap
 
 link:
 	@echo "Linking dotfiles to $(STOW_TARGET)..."
+	@mkdir -p "$(STOW_TARGET)/.config/1Password/ssh"
 	@stow --restow $(STOW_PACKAGES)
 
 unlink:
