@@ -41,6 +41,7 @@ stow --restow mise
 stow --restow git
 stow --restow mcphub
 stow --restow nvim
+stow --restow opencode
 stow --restow tmux
 stow --restow vscode
 stow --restow zsh
@@ -55,3 +56,6 @@ mise install
 O pacote `zsh` ativa o mise quando o Zsh carrega sua configuração. No Bash,
 rode `eval "$(mise activate bash)"` ou inclua o comando na configuração do
 shell.
+
+Veja o [guia do OpenCode](docs/ai/opencode.md) para conectar os provedores e
+alternar os presets do OMO-Slim.

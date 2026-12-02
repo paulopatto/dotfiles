@@ -1,0 +1,101 @@
+{
+  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "preset": "opencode-go",
+  "disabled_agents": [],
+  "fallback": {
+    "enabled": true,
+    "maxRetries": 3,
+    "retryDelayMs": 500
+  },
+  "presets": {
+    "openai": {
+      "orchestrator": {
+        "model": [
+          "openai/gpt-6.1-sol#medium",
+          "opencode-go/minimax-m3#thinking"
+        ],
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": [
+          "openai/gpt-6.1-sol#high",
+          "opencode-go/qwen3.8-max#xhigh"
+        ],
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": [
+          "openai/gpt-6-luna#low",
+          "opencode-go/deepseek-v4.1-flash#high"
+        ],
+        "skills": []
+      },
+      "designer": {
+        "model": [
+          "openai/gpt-6-luna#medium",
+          "opencode-go/kimi-k2.7-code"
+        ],
+        "skills": []
+      },
+      "fixer": {
+        "model": [
+          "openai/gpt-6.1-sol#low",
+          "opencode-go/deepseek-v4.1-flash#high"
+        ],
+        "skills": []
+      }
+    },
+    "opencode-go": {
+      "orchestrator": {
+        "model": [
+          "opencode-go/minimax-m3#thinking",
+          "openai/gpt-6.1-sol#medium"
+        ],
+        "skills": [
+          "*"
+        ]
+      },
+      "oracle": {
+        "model": [
+          "opencode-go/qwen3.8-max#xhigh",
+          "openai/gpt-6.1-sol#high"
+        ],
+        "skills": [
+          "simplify"
+        ]
+      },
+      "explorer": {
+        "model": [
+          "opencode-go/deepseek-v4.1-flash#high",
+          "openai/gpt-6-luna#low"
+        ],
+        "skills": []
+      },
+      "designer": {
+        "model": [
+          "opencode-go/kimi-k2.7-code",
+          "openai/gpt-6-luna#medium"
+        ],
+        "skills": []
+      },
+      "fixer": {
+        "model": [
+          "opencode-go/deepseek-v4.1-flash#high",
+          "openai/gpt-6.1-sol#low"
+        ],
+        "skills": []
+      },
+      "observer": {
+        "model": [
+          "opencode-go/mimo-v2.6-flash",
+          "openai/gpt-6-luna#medium"
+        ],
+        "skills": []
+      }
+    }
+  }
+}
