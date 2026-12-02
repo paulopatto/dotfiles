@@ -1,0 +1,23 @@
+site_name: Dotfiles
+site_description: Documentation for the dotfiles repository
+site_url: https://paulopatto.github.io/dotfiles/
+repo_url: https://github.com/paulopatto/dotfiles
+repo_name: paulopatto/dotfiles
+
+theme:
+  name: material
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+
+validation:
+  links:
+    # Wiki pages can refer to files outside the published docs tree.
+    not_found: info
