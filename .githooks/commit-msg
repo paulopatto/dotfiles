@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -eu
+
+export LC_ALL=C
+
+reject() {
+    printf 'commit-msg: %s\n' "$1" >&2
+    exit 1
+}
+
+[[ $# -eq 1 && -r $1 ]] || reject 'Give a readable commit message file.'
+title=
+IFS= read -r title < "$1" || [[ -n $title ]] || reject 'Write a commit title.'
+title=${title%$'\r'}
+
+# Count the complete title, including the type and optional scope.
+[[ $title != *[![:print:]]* ]] || reject 'Use printable ASCII in the title and write the subject in English.'
+(( ${#title} <= 50 )) || reject 'Limit the title to 50 characters, including the type and scope.'
+
+pattern='^(feat|fix|docs|chore|ci|refactor|test|perf|build)(\([a-z0-9][a-z0-9._/-]*\))?: ([^ ](.*[^ ])?)$'
+[[ $title =~ $pattern ]] || reject 'Use type(scope): subject or type: subject with a supported type and one space after the colon.'
+subject=${BASH_REMATCH[3]}
+[[ $subject != *. ]] || reject 'Remove the final period from the title.'
+
+# A base-form verb is a proxy for English and imperative mood.
+verb=${subject%% *}
+case $verb in
+    add|adjust|apply|build|change|check|clean|connect|copy|decrease|disable|enable|find|increase|install|keep|limit|make|move|open|read|record|remove|rename|repair|replace|reset|save|select|set|show|start|stop|test|update|use|write) ;;
+    *) reject 'Start the English subject with a supported lowercase imperative verb, such as add, repair, or update.' ;;
+esac
